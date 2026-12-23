@@ -1,0 +1,9 @@
+Agar sebuah client / perangkat petugas tidak bisa memilih loket yang sudah dipakai/di-set oleh client lain, Anda perlu mengunci status kepemilikan loket di database/backend (bukan sekadar mengandalkan localStorage di browser).
+Pendekatan paling aman dan rapi adalah menambahkan kolom pelacak sesi/perangkat (misalnya session_token / device_id dan last_seen_at) pada tabel counters, lalu memvalidasinya saat memilih loket (claim) maupun saat mengirim perintah antrian (call-next, recall, complete, skip).
+
+ALTER TABLE counters
+ADD COLUMN locked_by_token VARCHAR(128) NULL DEFAULT NULL,
+ADD COLUMN locked_at DATETIME NULL DEFAULT NULL,
+ADD COLUMN last_heartbeat DATETIME NULL DEFAULT NULL;
+
+add api/counters/claim

@@ -1,0 +1,17 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 1. Tangani Preflight Request (OPTIONS) untuk CORS
+    RewriteCond %{REQUEST_METHOD} OPTIONS
+    RewriteRule ^(.*)$ $1 [R=200,L]
+
+    # 2. PENTING: Jika file atau folder fisik (termasuk folder frontend/assets) benar-benar ada, izinkan langsung!
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # 3. Alihkan semua rute lainnya ke index.php (Slim 4 & SPA Vue)
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+Options -Indexes

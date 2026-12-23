@@ -1,0 +1,26 @@
+# Dependensi Composer
+/vendor/
+
+# File konfigurasi lingkungan (sensitif)
+.env
+.env.*
+!.env.example
+
+# File log dan cache
+/logs/*
+!/logs/.gitkeep
+/var/cache/*
+!/var/cache/.gitkeep
+*.log
+
+# File sistem operasi
+.DS_Store
+Thumbs.db
+
+# Editor dan IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*~
